@@ -3,12 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      window.dataLayer = window.dataLayer || []
+      window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' })
+    </script>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KDZ6BMH6"></script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="application-name" content="Harsh Sinha | Software Engineer" />
-    <meta name="apple-mobile-web-app-title" content="Harsh Sinha | Software Engineer" />
+    <meta name="application-name" content="Harsh Sinha" />
+    <meta name="apple-mobile-web-app-title" content="Harsh Sinha" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -43,6 +48,14 @@
     </noscript>
   </head>
   <body>
+    <noscript>
+      <iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-KDZ6BMH6"
+        height="0"
+        width="0"
+        style="display: none; visibility: hidden"
+      ></iframe>
+    </noscript>
     <div id="root"><!--app--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
