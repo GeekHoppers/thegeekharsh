@@ -116,6 +116,13 @@ assert(indexHtml.includes('"@type":"WebSite"') || indexHtml.includes('"@type": "
 assert(indexHtml.includes('"name":"Harsh Sinha"'), 'WebSite JSON-LD sets name to "Harsh Sinha"')
 assert(indexHtml.includes('"Geek Harsh"') && indexHtml.includes('"The Geek Harsh"'), 'WebSite and Person JSON-LD include Geek Harsh name variants')
 const indexJsonLdContent = (indexHtml.match(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/) || [])[1] || ''
+const indexJsonLd = JSON.parse(indexJsonLdContent)
+const webSiteSchema = indexJsonLd['@graph']?.find(node => node['@type'] === 'WebSite')
+assert(
+  webSiteSchema?.name === 'Harsh Sinha' &&
+    JSON.stringify(webSiteSchema.alternateName) === JSON.stringify(['Geek Harsh', 'The Geek Harsh']),
+  'WebSite JSON-LD prefers "Harsh Sinha" and lists only genuine brand aliases'
+)
 assert(!indexJsonLdContent.includes('"ProfilePage"'), 'dist/index.html does NOT stamp ProfilePage on homepage root')
 assert(!indexJsonLdContent.includes('worksFor'), 'Homepage schema contains no worksFor')
 assert(!indexJsonLdContent.includes('Founder'), 'Homepage schema contains no Founder')
