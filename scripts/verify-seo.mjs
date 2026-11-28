@@ -95,6 +95,8 @@ assert(indexHtml.includes('Harsh Sinha') && indexHtml.includes('Software Enginee
 assert(indexHtml.includes('software engineer'), 'dist/index.html contains description')
 assert(indexHtml.includes('https://www.googletagmanager.com/gtm.js?id=GTM-KDZ6BMH6'), 'dist/index.html loads the configured Google Tag Manager container')
 assert(indexHtml.includes('https://www.googletagmanager.com/ns.html?id=GTM-KDZ6BMH6'), 'dist/index.html includes the Google Tag Manager noscript fallback')
+assert(indexHtml.includes('rel="preload" as="image" type="image/avif"'), 'dist/index.html preloads the homepage hero image')
+assert(/media="print"\s+onload="this\.media='all'"/.test(indexHtml), 'dist/index.html defers the Material Symbols stylesheet')
 assert(indexHtml.includes('property="og:site_name" content="Harsh Sinha"'), 'dist/index.html has og:site_name "Harsh Sinha"')
 assert(indexHtml.includes('name="application-name" content="Harsh Sinha"'), 'dist/index.html sets application-name to "Harsh Sinha"')
 assert(indexHtml.includes('name="apple-mobile-web-app-title" content="Harsh Sinha"'), 'dist/index.html sets apple-mobile-web-app-title to "Harsh Sinha"')

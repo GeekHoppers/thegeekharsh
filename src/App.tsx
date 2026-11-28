@@ -1,5 +1,4 @@
 import { lazy, Suspense, type ReactNode } from 'react'
-import { LazyMotion, domAnimation } from 'framer-motion'
 import { useRouter } from './router'
 import { ThemeProvider } from './theme/ThemeContext'
 import { Nav } from './components/Nav'
@@ -91,30 +90,27 @@ export default function App({ content }: AppProps) {
 
   return (
     <ThemeProvider>
-      <LazyMotion features={domAnimation} strict>
-        <button
-          type="button"
-          onClick={() => {
-            const main = document.getElementById('main')
-            if (main) {
-              main.tabIndex = -1
-              main.focus()
-              main.scrollIntoView({ behavior: 'smooth' })
-            }
-          }}
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-primary focus:text-on-primary focus:px-4 focus:py-3 rounded-lg shadow-lg font-body-sm text-left"
-        >
-          Skip to content
-        </button>
-        <Nav />
-        <main id="main">
-          <Suspense fallback={<div className="min-h-[50vh]" />}>
-            {content ?? renderContent()}
-          </Suspense>
-        </main>
-        <Footer />
-      </LazyMotion>
+      <button
+        type="button"
+        onClick={() => {
+          const main = document.getElementById('main')
+          if (main) {
+            main.tabIndex = -1
+            main.focus()
+            main.scrollIntoView({ behavior: 'smooth' })
+          }
+        }}
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-primary focus:text-on-primary focus:px-4 focus:py-3 rounded-lg shadow-lg font-body-sm text-left"
+      >
+        Skip to content
+      </button>
+      <Nav />
+      <main id="main">
+        <Suspense fallback={<div className="min-h-[50vh]" />}>
+          {content ?? renderContent()}
+        </Suspense>
+      </main>
+      <Footer />
     </ThemeProvider>
   )
 }
-

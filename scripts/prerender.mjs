@@ -52,9 +52,13 @@ const routes = [
 
 for (const route of routes) {
   const { html, head } = render(route)
+  const heroImagePreload =
+    route === '/'
+      ? '<link rel="preload" as="image" type="image/avif" href="/images/harsh-portrait-480.avif" imagesrcset="/images/harsh-portrait-480.avif 480w, /images/harsh-portrait-800.avif 800w, /images/harsh-portrait-1200.avif 1200w" imagesizes="(min-width: 1024px) 420px, 100vw" fetchpriority="high" />'
+      : ''
   const out = template
     .replace('<!--helmet-->', head)
-    .replace('<!--preload-->', preload)
+    .replace('<!--preload-->', [preload, heroImagePreload].filter(Boolean).join('\n    '))
     .replace('<!--app-->', html)
 
   if (out.includes('<!--app-->') || !out.includes('<h1')) {
