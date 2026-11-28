@@ -10,7 +10,7 @@ export const personEntity = {
   '@type': 'Person',
   '@id': PERSON_ID,
   name: 'Harsh Sinha',
-  alternateName: ['thegeekharsh', 'Harsh Sinha Software Engineer'],
+  alternateName: ['Geek Harsh', 'The Geek Harsh', 'thegeekharsh', 'Harsh Sinha Software Engineer'],
   jobTitle: 'Software Engineer',
   description:
     'Software engineer working across enterprise web platforms (AEM 6.5, Edge Delivery Services), full-stack architecture, and applied AI research.',
@@ -33,10 +33,11 @@ export const websiteEntity = {
   '@type': 'WebSite',
   '@id': `${SITE_URL}/#website`,
   url: `${SITE_URL}/`,
-  name: 'Harsh Sinha | Software Engineer',
+  name: 'Harsh Sinha',
   alternateName: [
+    'Geek Harsh',
+    'The Geek Harsh',
     'Harsh Sinha - Software Engineer',
-    'Harsh Sinha',
     'thegeekharsh',
     'thegeekharsh.in',
   ],

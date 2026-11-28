@@ -112,7 +112,7 @@ export interface PublicationData {
 export const SITE_METADATA = {
   name: 'Harsh Sinha',
   brandName: 'Harsh Sinha | Software Engineer',
-  siteName: 'Harsh Sinha | Software Engineer',
+  siteName: 'Harsh Sinha',
   title: 'Harsh Sinha | Software Engineer · Enterprise Web & Applied AI',
   description:
     'Harsh Sinha is a software engineer specializing in enterprise web platforms (AEM 6.5, Edge Delivery Services), full-stack architecture, and applied AI research.',

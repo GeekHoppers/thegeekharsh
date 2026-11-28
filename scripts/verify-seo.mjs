@@ -93,7 +93,11 @@ assert(indexHtml.includes('name="robots" content="index, follow'), 'dist/index.h
 // Homepage Metadata
 assert(indexHtml.includes('Harsh Sinha') && indexHtml.includes('Software Engineer'), 'dist/index.html contains Harsh Sinha and Software Engineer in title')
 assert(indexHtml.includes('software engineer'), 'dist/index.html contains description')
-assert(indexHtml.includes('property="og:site_name" content="Harsh Sinha | Software Engineer"'), 'dist/index.html has og:site_name "Harsh Sinha | Software Engineer"')
+assert(indexHtml.includes('https://www.googletagmanager.com/gtm.js?id=GTM-KDZ6BMH6'), 'dist/index.html loads the configured Google Tag Manager container')
+assert(indexHtml.includes('https://www.googletagmanager.com/ns.html?id=GTM-KDZ6BMH6'), 'dist/index.html includes the Google Tag Manager noscript fallback')
+assert(indexHtml.includes('property="og:site_name" content="Harsh Sinha"'), 'dist/index.html has og:site_name "Harsh Sinha"')
+assert(indexHtml.includes('name="application-name" content="Harsh Sinha"'), 'dist/index.html sets application-name to "Harsh Sinha"')
+assert(indexHtml.includes('name="apple-mobile-web-app-title" content="Harsh Sinha"'), 'dist/index.html sets apple-mobile-web-app-title to "Harsh Sinha"')
 assert(indexHtml.includes('property="og:type" content="website"'), 'dist/index.html has page-appropriate og:type "website"')
 assert(/<h1[^>]*>[\s\S]*?Harsh Sinha[\s\S]*?<\/h1>/.test(indexHtml), 'dist/index.html has <h1> prominently containing "Harsh Sinha"')
 
@@ -109,7 +113,8 @@ assert(indexJsonLdMatches.length === 1, `dist/index.html contains exactly 1 JSON
 
 // Homepage JSON-LD Schema: WebSite root + Person (NOT ProfilePage, no worksFor, no Founder/CEO)
 assert(indexHtml.includes('"@type":"WebSite"') || indexHtml.includes('"@type": "WebSite"'), 'dist/index.html includes WebSite JSON-LD')
-assert(indexHtml.includes('"name":"Harsh Sinha | Software Engineer"'), 'WebSite JSON-LD sets name to "Harsh Sinha | Software Engineer"')
+assert(indexHtml.includes('"name":"Harsh Sinha"'), 'WebSite JSON-LD sets name to "Harsh Sinha"')
+assert(indexHtml.includes('"Geek Harsh"') && indexHtml.includes('"The Geek Harsh"'), 'WebSite and Person JSON-LD include Geek Harsh name variants')
 const indexJsonLdContent = (indexHtml.match(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/) || [])[1] || ''
 assert(!indexJsonLdContent.includes('"ProfilePage"'), 'dist/index.html does NOT stamp ProfilePage on homepage root')
 assert(!indexJsonLdContent.includes('worksFor'), 'Homepage schema contains no worksFor')
