@@ -34,13 +34,7 @@ export const websiteEntity = {
   '@id': `${SITE_URL}/#website`,
   url: `${SITE_URL}/`,
   name: 'Harsh Sinha',
-  alternateName: [
-    'Geek Harsh',
-    'The Geek Harsh',
-    'Harsh Sinha - Software Engineer',
-    'thegeekharsh',
-    'thegeekharsh.in',
-  ],
+  alternateName: ['Geek Harsh', 'The Geek Harsh'],
   publisher: { '@id': PERSON_ID },
 }
 
